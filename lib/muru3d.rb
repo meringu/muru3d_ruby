@@ -1,6 +1,5 @@
 require 'gl'
 require 'glu'
-require 'glut'
 require 'gosu'
 
 include Gl

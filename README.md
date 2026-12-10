@@ -25,3 +25,8 @@ Or install it yourself as:
 ## Contributing
 
 Bug reports and pull requests are welcome on GitHub at https://github.com/meringu/muru3d.
+
+## Building on a current compiler
+
+The `opengl` and `glu` gems predate GCC 14, which rejects their C code. Install them with a compiler that has
+`-std=gnu11 -Wno-int-conversion -Wno-incompatible-pointer-types` added.

@@ -14,17 +14,19 @@ module Muru3d
     end
 
     def draw
-      glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
-    	glEnable(GL_COLOR_MATERIAL)
-    	glEnable(GL_DEPTH_TEST)
-    	glColorMaterial(GL_FRONT_AND_BACK, GL_AMBIENT_AND_DIFFUSE)
-    	glShadeModel(GL_SMOOTH)
+      Gosu.gl do
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT)
+      	glEnable(GL_COLOR_MATERIAL)
+      	glEnable(GL_DEPTH_TEST)
+      	glColorMaterial(GL_FRONT_AND_BACK, GL_AMBIENT_AND_DIFFUSE)
+      	glShadeModel(GL_SMOOTH)
 
-      Camera.apply(width, height)
+        Camera.apply(width, height)
 
-      EditorScene.draw
+        EditorScene.draw
 
-      @model.draw
+        @model.draw
+      end
     end
 
     def button_down(id)
